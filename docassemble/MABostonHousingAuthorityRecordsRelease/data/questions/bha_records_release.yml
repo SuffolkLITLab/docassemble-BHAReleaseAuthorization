@@ -8,7 +8,7 @@ metadata:
     your file.
   before_you_start: Get the name and phone number of the person or agency. Find your BHA client number
     if you have one.
-  when_you_are_finished: Print the form. Add your Social Security number by hand. Sign and date the
+  when_you_are_finished: Print the BHA PDF. Add your Social Security number by hand. Sign and date the
     parts you want to use. Take it to BHA at 52 Chauncy Street in Boston, MA 02111. Mark it for the Occupancy Department. Keep a copy.
   form_titles:
   - Authorization to inspect and/or copy records
@@ -29,6 +29,7 @@ metadata:
   original_form: https://www.bostonhousing.org/BHA/media/Documents/CCECR/TRANSLATIONS_PRELIMINARY%20APPLICATION/8-AUTHORIZATION-OF-RELEASE_FIN.pdf
 ---
 reset:
+- bha_release_reading_copy
 - filled_form
 ---
 mandatory: true
@@ -122,8 +123,21 @@ question: Download your form
 subquestion: |-
   [Download the PDF](${ filled_form.pdf.url_for() }).
 
-  Print the form. Add your Social Security number by hand. Sign and date the parts you want to use. Take it to BHA at 52 Chauncy Street in Boston, MA 02111. Mark it for the Occupancy Department. Keep a copy. Sign the second part only if you chose to share your criminal record.
+  [Read your choices in Word](${ bha_release_reading_copy.docx.url_for() }).
+
+  Print the BHA PDF. Add your Social Security number by hand. Sign and date the parts you want to use. Take it to BHA at 52 Chauncy Street in Boston, MA 02111. Mark it for the Occupancy Department. Keep a copy. Sign the second part only if you chose to share your criminal record.
+
+  [Read how housing agencies use criminal records](https://www.masslegalhelp.org/criminal-records-cori-licenses/criminal-offender-record-information-cori/cori-and-housing).
 
   BHA also has a drop box outside the building after hours. [Check BHA’s hours and directions](https://www.bostonhousing.org/en/Contact-Us.aspx). For help, call Occupancy at 617-988-3400.
 
   You can use the Back button to change an answer.
+
+---
+attachment:
+  name: BHA records release reading copy
+  filename: bha-release-reading-copy
+  variable name: bha_release_reading_copy
+  docx template file: bha_release_reading_copy.docx
+  valid formats:
+    - docx
