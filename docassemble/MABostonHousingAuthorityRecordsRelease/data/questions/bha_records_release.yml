@@ -103,9 +103,9 @@ continue button field: review_complete
 ---
 attachment:
   name: BHA release of records
-  filename: bha_release
+  filename: bha-records-release
   variable name: filled_form
-  pdf template file: bha_release.pdf
+  pdf template file: bha_records_release.pdf
   fields:
   - client_number: ${ client_number }
   - applicant_name: ${ applicant_name }
