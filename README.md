@@ -1,3 +1,13 @@
+# BHA release of records
+
+Give a person or agency access to your Boston Housing Authority (BHA) housing file. You can choose whether they may also look at your criminal record.
+
+Open `docassemble.BHAReleaseAuthorization:bhafinal.yml` in docassemble. Print the form. Add your Social Security number by hand. Sign and date the parts you want to use. Take it to BHA at 52 Chauncy Street in Boston, MA 02111. Mark it for the Occupancy Department. Keep a copy.
+
+[Source and guidance](https://www.bostonhousing.org/en/Center-for-Community-Engagement/Language-Access-Division/Documents-and-Forms.aspx).
+
+## Original student project
+
 # Boston Housing Authority Release Authorization
 ## Author:
 ## Mike Carroll       mcarroll11@su.suffolk.edu

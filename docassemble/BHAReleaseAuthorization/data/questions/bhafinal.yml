@@ -9,7 +9,7 @@ metadata:
   before_you_start: Get the name and phone number of the person or agency. Find your BHA client number
     if you have one.
   when_you_are_finished: Print the form. Add your Social Security number by hand. Sign and date the
-    parts you want to use. Call BHA at 617-988-3400 to ask how to return it. Keep a copy.
+    parts you want to use. Take it to BHA at 52 Chauncy Street in Boston, MA 02111. Mark it for the Occupancy Department. Keep a copy.
   form_titles:
   - Authorization to inspect and/or copy records
   LIST_topics:
@@ -122,6 +122,8 @@ question: Download your form
 subquestion: |-
   [Download the PDF](${ filled_form.pdf.url_for() }).
 
-  Print the form. Add your Social Security number by hand. Sign and date the parts you want to use. Call BHA at 617-988-3400 to ask how to return it. Keep a copy. Sign the second part only if you chose to share your criminal record.
+  Print the form. Add your Social Security number by hand. Sign and date the parts you want to use. Take it to BHA at 52 Chauncy Street in Boston, MA 02111. Mark it for the Occupancy Department. Keep a copy. Sign the second part only if you chose to share your criminal record.
+
+  BHA also has a drop box outside the building after hours. [Check BHA’s hours and directions](https://www.bostonhousing.org/en/Contact-Us.aspx). For help, call Occupancy at 617-988-3400.
 
   You can use the Back button to change an answer.
