@@ -42,18 +42,17 @@ def find_package_data(where='.', package='', exclude=standard_exclude, exclude_d
                 out.setdefault(package, []).append(prefix+name)
     return out
 
-setup(name='docassemble.BHAReleaseAuthorization',
+setup(name='docassemble.MABostonHousingAuthorityRecordsRelease',
       version='0.0.1',
-      description=(''),
-      long_description='# docassemble.BHAReleaseAuthorization\r\n\r\n\r\n\r\n## Author\r\n\r\nmcarroll11@su.suffolk.edu\r\n\r\n',
+      description='Give a person or agency access to your Boston Housing Authority (BHA) housing file. You can choose whether they may also look at your criminal record.',
+      long_description=open('README.md', encoding='utf-8').read(),
       long_description_content_type='text/markdown',
       author='',
       author_email='mcarroll11@su.suffolk.edu',
-      license='',
-      url='https://github.com/SuffolkLITLab/docassemble-BHA_Release_Authorization',
+      url='https://github.com/SuffolkLITLab/docassemble-MABostonHousingAuthorityRecordsRelease',
       packages=find_namespace_packages(),
-      install_requires=['docassemble.MAVirtualCourt'],
+      install_requires=[],
       zip_safe=False,
-      package_data=find_package_data(where='docassemble/BHAReleaseAuthorization/', package='docassemble.BHAReleaseAuthorization'),
+      package_data=find_package_data(where='docassemble/MABostonHousingAuthorityRecordsRelease/', package='docassemble.MABostonHousingAuthorityRecordsRelease'),
      )
 

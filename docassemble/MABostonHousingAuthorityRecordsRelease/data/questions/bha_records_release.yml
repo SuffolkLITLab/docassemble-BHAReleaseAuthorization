@@ -1,0 +1,143 @@
+---
+metadata:
+  title: Let someone see your Boston Housing Authority application file
+  short title: BHA release of records
+  description: Give a person or agency access to your Boston Housing Authority (BHA) housing file. You
+    can choose whether they may also look at your criminal record.
+  can_I_use_this_form: Use this if you applied for housing through BHA and want someone to see or copy
+    your file.
+  before_you_start: Get the name and phone number of the person or agency. Find your BHA client number
+    if you have one.
+  when_you_are_finished: Print the BHA PDF. Add your Social Security number by hand. Sign and date the
+    parts you want to use. Take it to BHA at 52 Chauncy Street in Boston, MA 02111. Mark it for the Occupancy Department. Keep a copy.
+  form_titles:
+  - Authorization to inspect and/or copy records
+  LIST_topics:
+  - HO-03-02-06-00
+  tags:
+  - HO-03-02-06-00
+  authors:
+  - Mike Carroll
+  jurisdiction: NAM-US-US+MA
+  languages:
+  - en
+  help_page_url: https://www.bostonhousing.org/en/Center-for-Community-Engagement/Language-Access-Division/Documents-and-Forms.aspx
+  help_page_title: Boston Housing Authority forms
+  maturity: testing
+  integrated_efiling: false
+  integrated_email_filing: false
+  original_form: https://www.bostonhousing.org/BHA/media/Documents/CCECR/TRANSLATIONS_PRELIMINARY%20APPLICATION/8-AUTHORIZATION-OF-RELEASE_FIN.pdf
+---
+reset:
+- bha_release_reading_copy
+- filled_form
+---
+mandatory: true
+code: |-
+  if not eligible_for_form:
+    form_exit
+  applicant_name
+  representative
+  allow_cori
+  review_complete
+  form_download
+---
+id: check eligibility
+question: Is this form right for you?
+subquestion: This release lets someone see or copy the records in your housing application file. The
+  form lasts one year from the date you sign.
+fields:
+- Do you want to give someone access to your BHA file?: eligible_for_form
+  datatype: yesnoradio
+---
+id: different form
+event: form_exit
+question: Look at your other options
+subquestion: This form does not fit your answers. [Read more about your options](https://www.bostonhousing.org/en/Center-for-Community-Engagement/Language-Access-Division/Documents-and-Forms.aspx).
+buttons:
+- Exit: exit
+---
+id: applicant
+question: Who is the housing applicant?
+subquestion: Leave your Social Security number off this screen. Add it to the printed form.
+fields:
+- Your full name: applicant_name
+  maxlength: 65
+- Street and apartment: street_address
+  maxlength: 75
+- City, state and ZIP code: city_state_zip
+  maxlength: 65
+- BHA client number, if you have one: client_number
+  required: false
+  maxlength: 20
+---
+id: representative
+question: Who may see or copy your file?
+fields:
+- Name of person or agency: representative
+  maxlength: 70
+- Their daytime phone: day_phone
+  maxlength: 28
+- Their agency or link to you: relationship
+  maxlength: 48
+---
+id: extra permission
+question: May they also look at your criminal record?
+subquestion: BHA calls this record CORI. This lets the same person look at it to discuss whether you
+  qualify for public housing. They cannot copy it. You can skip this permission.
+fields:
+- Give this extra permission?: allow_cori
+  datatype: yesnoradio
+---
+id: check answers
+question: Check your answers
+subquestion: You can change an answer before you download your form.
+review:
+- Edit: applicant_name
+  button: Applicant · ${ applicant_name } · ${ street_address }, ${ city_state_zip } · ${ client_number
+    }
+- Edit: representative
+  button: Person or agency · ${ representative } · ${ day_phone } · ${ relationship }
+- Edit: allow_cori
+  button: May look at CORI · ${ yesno(allow_cori) }
+continue button field: review_complete
+---
+attachment:
+  name: BHA release of records
+  filename: bha-records-release
+  variable name: filled_form
+  pdf template file: bha_records_release.pdf
+  fields:
+  - client_number: ${ client_number }
+  - applicant_name: ${ applicant_name }
+  - street_address: ${ street_address }
+  - city_state_zip: ${ city_state_zip }
+  - representative: ${ representative }
+  - day_phone: ${ day_phone }
+  - relationship: ${ relationship }
+  - cori_name: ${ representative if allow_cori else '' }
+---
+id: download
+event: form_download
+question: Download your form
+subquestion: |-
+  [Download the PDF](${ filled_form.pdf.url_for() }).
+
+  [Read your choices in Word](${ bha_release_reading_copy.docx.url_for() }).
+
+  Print the BHA PDF. Add your Social Security number by hand. Sign and date the parts you want to use. Take it to BHA at 52 Chauncy Street in Boston, MA 02111. Mark it for the Occupancy Department. Keep a copy. Sign the second part only if you chose to share your criminal record.
+
+  [Read how housing agencies use criminal records](https://www.masslegalhelp.org/criminal-records-cori-licenses/criminal-offender-record-information-cori/cori-and-housing).
+
+  BHA also has a drop box outside the building after hours. [Check BHA’s hours and directions](https://www.bostonhousing.org/en/Contact-Us.aspx). For help, call Occupancy at 617-988-3400.
+
+  You can use the Back button to change an answer.
+
+---
+attachment:
+  name: BHA records release reading copy
+  filename: bha-release-reading-copy
+  variable name: bha_release_reading_copy
+  docx template file: bha_release_reading_copy.docx
+  valid formats:
+    - docx
